@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Contact — Simple Page</title>
+    <style>
+      :root {
+        --bg: #f7fafc;
+        --card: #fff;
+        --accent: #0b72ff;
+        --muted: #6b7280;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 100%);
+        color: #111;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 24px;
+      }
+      .card {
+        width: 100%;
+        max-width: 720px;
+        background: var(--card);
+        border-radius: 12px;
+        box-shadow: 0 6px 24px rgba(16, 24, 40, 0.08);
+        padding: 28px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.4rem;
+      }
+      p.lead {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      form {
+        display: grid;
+        gap: 12px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      label {
+        font-size: 0.85rem;
+        color: #111;
+        display: block;
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #e6e9ef;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        background: transparent;
+        outline: none;
+      }
+      textarea {
+        min-height: 120px;
+        resize: vertical;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        margin-top: 6px;
+      }
+      button {
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        padding: 10px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #eef2ff;
+        color: var(--accent);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+      .success {
+        display: none;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #ecfdf5;
+        color: #065f46;
+        margin-top: 8px;
+      }
+      @media (max-width: 560px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card" role="main">
+      <h1>Contact Us</h1>
+      <p class="lead">
+        Have a question or need help? Send us a message and we'll get back to
+        you within 1–2 business days.
+      </p>
+
+      <form id="contactForm" novalidate>
+        <div class="row">
+          <div>
+            <label for="name">Full name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Jane Doe"
+              required
+            />
+          </div>
+          <div>
+            <label for="email">Email address</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="jane@example.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="phone">Phone (optional)</label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="+1 555-555-5555"
+              pattern="^[0-9+\-\s()]*$"
+            />
+          </div>
+          <div>
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject" required>
+              <option value="">Choose a subject</option>
+              <option>General question</option>
+              <option>Support</option>
+              <option>Partnership</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="message">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            placeholder="Write your message..."
+            required
+          ></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Send message</button>
+          <button type="reset" class="secondary">Reset</button>
+          <div
+            class="muted"
+            aria-live="polite"
+            style="margin-left: auto; font-size: 0.85rem"
+          >
+            or email: <a href="mailto:hello@example.com">hello@example.com</a>
+          </div>
+        </div>
+
+        <div id="success" class="success" role="status">
+          Thanks! Your message has been sent.
+        </div>
+      </form>
+    </main>
+
+    <script>
+      (function () {
+        const form = document.getElementById("contactForm");
+        const success = document.getElementById("success");
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          // Native validation
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          // Simulate send
+          const data = Object.fromEntries(new FormData(form).entries());
+          console.log("Contact form submitted", data);
+
+          // Show confirmation
+          success.style.display = "block";
+          // Optionally clear form after send
+          form.reset();
+
+          // Hide after a few seconds
+          setTimeout(() => (success.style.display = "none"), 5000);
+        });
+      })();
+    </script>
+  </body>
+</html>
